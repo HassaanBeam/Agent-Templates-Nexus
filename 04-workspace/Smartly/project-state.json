@@ -1,0 +1,499 @@
+{
+  "lastUpdated": "2026-02-02 13:50:00",
+  "version": "1.3.0",
+
+  "currentPhase": "user_feedback",
+  "phaseStatus": "active",
+  "blocker": null,
+
+  "milestones": [
+    {
+      "id": "milestone-1",
+      "name": "Project Kick-off and Platform Setup",
+      "status": "completed",
+      "dueDate": "2025-12-05",
+      "completedDate": "2025-11-19",
+      "description": "Provisioning of Beam platform, kick-off meeting, NetSuite/Slack/Zendesk API integration concept and gap analysis"
+    },
+    {
+      "id": "milestone-2",
+      "name": "Initial Agent Demo",
+      "status": "pending",
+      "dueDate": "T+10 days from Zendesk access",
+      "completedDate": null,
+      "description": "Demo entire agent with Zendesk integration, notes generation, insights extraction for 20 sample customers"
+    },
+    {
+      "id": "milestone-3",
+      "name": "Feedback Implementation",
+      "status": "pending",
+      "dueDate": "T+4 days after demo",
+      "completedDate": null,
+      "description": "Implement changes based on team feedback from demo"
+    },
+    {
+      "id": "milestone-4",
+      "name": "Evaluated Invoice Tracking",
+      "status": "pending",
+      "dueDate": "T+5 days",
+      "completedDate": null,
+      "description": "Add branch to skip previously evaluated invoices/customers"
+    },
+    {
+      "id": "milestone-5",
+      "name": "Zendesk Post-back",
+      "status": "pending",
+      "dueDate": "TBD",
+      "completedDate": null,
+      "description": "Write notes back to Zendesk for customer/invoice (if API allows)"
+    },
+    {
+      "id": "milestone-6",
+      "name": "Evaluation Run",
+      "status": "pending",
+      "dueDate": "After milestones 2-5",
+      "completedDate": null,
+      "description": "Run 500 test cases to validate accuracy"
+    }
+  ],
+
+  "recentActivity": [
+    {
+      "date": "2026-02-02",
+      "type": "status_update",
+      "summary": "Weekly update posted to Linear - All Beam deliverables complete",
+      "participants": ["Hassaan Ahmed"],
+      "outcomes": [
+        "CLI-4475: Zero-token skip-recent-analysis - Done (switched off auto-analysis, team can select via interface)",
+        "CLI-4478: Invoice-level feedback field - Done (comments available on each invoice)",
+        "CLI-4160: Run AR agent on 20 customers - Done (results shared with Smartly)",
+        "CLI-4161: Identify edge cases for AR Agent - Pending Smartly review",
+        "Status: All Beam deliverables complete, awaiting Smartly team review"
+      ]
+    },
+    {
+      "date": "2026-01-26",
+      "type": "status_update",
+      "summary": "Weekly update posted to Linear - 7 tickets completed",
+      "participants": ["Hassaan Ahmed"],
+      "outcomes": [
+        "CLI-4266: Generate full email drafts from talking points - Done",
+        "CLI-4265: Add near overdue status category - Done",
+        "CLI-4226: Add proactive reminder action category - Done",
+        "CLI-4479: Forward Sophia Jan 8 feedback to Bernard - Done",
+        "CLI-4474: Deploy on-demand customer analysis workflow - Done",
+        "CLI-4476: Create user guide and Loom walkthrough - Done",
+        "CLI-4477: Set up Airtable access for Smartly team - Done",
+        "CLI-4478: Add invoice-level feedback field - Remaining"
+      ]
+    },
+    {
+      "date": "2026-01-21",
+      "type": "development",
+      "summary": "POC deliverables complete - all prioritized items delivered",
+      "participants": ["Hassaan Ahmed"],
+      "outcomes": [
+        "Revamped Airtable interface with customer selection and invoice filtering",
+        "On-demand analysis (single invoice + batch) to control token usage",
+        "Analyze Invoice button for re-analysis with fresh Zendesk data",
+        "Generate Customer Email button for consolidated communications",
+        "Query import via interface implemented",
+        "Fixed duplicate invoices (removed 59 duplicates)",
+        "Created comprehensive Notion user guide with FAQ",
+        "Sent Loom walkthrough, documentation, and Airtable access to Smartly"
+      ]
+    },
+    {
+      "date": "2026-01-16",
+      "type": "meeting",
+      "summary": "POC Progress Review with Ross - agreed on on-demand workflow",
+      "participants": ["Hassaan Ahmed", "Ross Cremin"],
+      "recording": "https://fathom.video/calls/533353968",
+      "outcomes": [
+        "On-demand workflow approved - customer-level button trigger",
+        "Redash confirmed for NetSuite integration",
+        "Skip-recent-analysis feature reduces token cost by ~83%",
+        "Nearly Overdue status for T-7 day invoices",
+        "Feedback mechanism needed for LLM accuracy refinement"
+      ]
+    },
+    {
+      "date": "2025-12-10",
+      "type": "development",
+      "summary": "First successful agent execution completed",
+      "participants": ["Hassaan Ahmed"],
+      "outcomes": [
+        "Test case: Invoice INV1300066478 for Pandora Brazil - €884.16 overdue 800 days",
+        "Agent correctly identified communication breakdown and Basware registration issue",
+        "Recommended ESCALATE action with appropriate invoice/customer comments",
+        "Both invoice and customer Airtable records updated successfully",
+        "All 5 GPT Custom Tool prompts completed and tested"
+      ]
+    },
+    {
+      "date": "2025-12-05",
+      "type": "development",
+      "summary": "Zendesk bulk fetch integration completed",
+      "participants": ["Hassaan Ahmed"],
+      "outcomes": [
+        "CLI-4155 completed - Zendesk bulk fetch ticket conversations",
+        "Agent can now retrieve full communication history per customer"
+      ]
+    },
+    {
+      "date": "2025-11-26",
+      "type": "meeting",
+      "summary": "Progress review meeting - defined milestones and confirmed architecture",
+      "participants": ["Hassaan Ahmed", "Ross Cremin", "Zsófia Oláh", "Oliver Huston", "Tarun", "Lance"],
+      "recording": "https://fathom.video/share/mkQy4wVKCBx5CCztekycuykpzszEzsxh",
+      "outcomes": [
+        "All Nov 19 action items completed",
+        "Per-row task automation working (solved blocker)",
+        "Agent scheduled Mon/Wed/Fri 9 AM UK",
+        "Key decision: invoice-level analysis, customer-level communication",
+        "Milestones defined with T+X timeline structure",
+        "NetSuite 400 error identified - needs API docs to debug"
+      ]
+    },
+    {
+      "date": "2025-11-19",
+      "type": "meeting",
+      "summary": "Technical deep-dive on agent architecture and data flow",
+      "participants": ["Hassaan Ahmed", "Ross Cremin", "Zsófia Oláh", "Oliver Huston"],
+      "recording": "https://fathom.video/share/seuoYWzvy4yuh4s_YRW4yrX3YmTwCnYW",
+      "outcomes": [
+        "Airtable selected over Google Sheets",
+        "Zendesk API configured with HTTP header auth",
+        "Split-task approach identified for per-customer processing",
+        "Security controls established"
+      ]
+    },
+    {
+      "date": "2025-11-11",
+      "type": "meeting",
+      "summary": "Kick-off call with Smartly finance team",
+      "participants": ["Hassaan Ahmed", "Ross Cremin", "Zsófia Oláh", "Oliver Huston"],
+      "recording": "https://fathom.video/share/PWXWftX8BG9vGEsAdPrgrLh3pgKpzx3H",
+      "outcomes": [
+        "AR process understood",
+        "Phase 1 scope defined",
+        "Human-in-the-loop approach confirmed",
+        "Weekly working session cadence established"
+      ]
+    },
+    {
+      "date": "2025-11-05",
+      "type": "setup",
+      "summary": "Initial setup and onboarding tasks completed",
+      "participants": ["Hassaan Ahmed"],
+      "outcomes": [
+        "Notion workspace setup completed",
+        "Client domain whitelisted on production",
+        "Beam workspace created and POCs added",
+        "Slack channels created (internal & external)",
+        "Team members invited to Slack channels"
+      ]
+    }
+  ],
+
+  "openIssues": [
+    {
+      "id": "issue-7",
+      "title": "Identify Edge Cases for AR Agent",
+      "status": "pending_review",
+      "description": "Awaiting Smartly team review and feedback to identify edge cases",
+      "owner": "Smartly Team",
+      "blockedBy": "client_review",
+      "linearTicket": "CLI-4161"
+    }
+  ],
+
+  "completedIssues": [
+    "Zero-token skip-recent-analysis implemented (Feb 2) - CLI-4475",
+    "Invoice-level feedback field added (Feb 2) - CLI-4478",
+    "AR agent run on 20 customers (Feb 2) - CLI-4160",
+    "Airtable base creation (1,390 rows)",
+    "Per-row task automation",
+    "Agent scheduling configuration",
+    "Zendesk API integration",
+    "Redash webhook setup",
+    "Zendesk UI access (Dec 2025)",
+    "All 5 GPT Custom Tool prompts (Dec 10)",
+    "First successful agent execution (Dec 10)",
+    "Zendesk bulk fetch ticket conversations (Dec 5)",
+    "Delete all test tasks for Smartly agent (Dec 11)",
+    "500-invoice batch analysis validated (Jan 5)",
+    "Token cost analysis shared with Ross (Jan 5)",
+    "AR agent with prompt improvements deployed (Jan 5)",
+    "Zendesk integration complete (Jan 5)",
+    "Redash query submission UI built (Jan 5)",
+    "NetSuite decision - using Redash approach (Jan 16)",
+    "Schedule early-January check-in (Jan 16)",
+    "Generate full email drafts from talking points (Jan 19)",
+    "Add near overdue status category (Jan 19)",
+    "Add proactive reminder action category (Jan 19)",
+    "Deploy on-demand customer analysis workflow (Jan 26)",
+    "Create user guide and Loom walkthrough (Jan 26)",
+    "Set up Airtable access for Smartly team (Jan 26)",
+    "Forward Sophia Jan 8 feedback to Bernard (Jan 26)"
+  ],
+
+  "blockers": [],
+
+  "nextSteps": [
+    "Await Smartly team review and feedback on completed deliverables",
+    "Identify edge cases for AR Agent based on team feedback (CLI-4161)",
+    "Schedule next review call with Smartly team",
+    "Gather feedback from Ross/Bernard internal deep-dive"
+  ],
+
+  "setupProgress": {
+    "notionWorkspace": {
+      "status": "completed",
+      "url": "https://www.notion.so/joinbeam/Smartly-Onboarding-to-the-future-of-automation-with-Beam-ai-2a22cadfbbbc81e4b1ccdabb5275c152",
+      "completedDate": "2025-11-05"
+    },
+    "beamWorkspace": {
+      "status": "completed",
+      "url": "https://app.beam.ai/0853f6d5-c912-4a47-8101-c965c282d46f",
+      "workspaceId": "0853f6d5-c912-4a47-8101-c965c282d46f",
+      "domainWhitelisted": true,
+      "pocsAdded": true,
+      "completedDate": "2025-11-05"
+    },
+    "slackChannels": {
+      "status": "completed",
+      "internalChannel": {
+        "name": "solutions-smartly",
+        "created": true,
+        "members": ["Hassaan Ahmed", "Jonas", "Bene", "Aqib", "Burak", "Subhan", "Ahsun", "Asadullah", "Adeel"]
+      },
+      "externalChannel": {
+        "name": "beam-x-smartly",
+        "created": true,
+        "beamMembers": ["Hassaan Ahmed", "Jonas", "Bene", "Aqib", "Burak", "Subhan", "Ahsun", "Asadullah", "Adeel"],
+        "smartlyPocs": ["Ross Cremin", "Zsófia Oláh", "Oliver Huston"]
+      },
+      "completedDate": "2025-11-05"
+    },
+    "linearProject": {
+      "status": "completed",
+      "projectId": "53afbdea-71fb-419f-ab35-785f8ddc8c92",
+      "totalTickets": 18,
+      "ticketsInBacklog": 18
+    }
+  },
+
+  "integrations": {
+    "airtable": {
+      "status": "active",
+      "rowCount": 1390,
+      "automation": "per_row_task_trigger",
+      "fields": ["Transaction ID", "Customer ID", "Customer Name", "Invoice Amount", "Days Overdue", "Comment on Invoice", "Comment on Customer"]
+    },
+    "zendesk": {
+      "apiStatus": "active",
+      "uiAccess": "available",
+      "authMethod": "http_header",
+      "bulkFetch": "completed",
+      "requiredAccess": [
+        "Communication history retrieval",
+        "Ticket creation and updates",
+        "Internal notes read/write",
+        "Message drafting"
+      ]
+    },
+    "netsuite": {
+      "status": "error",
+      "issue": "400_error_on_custom_integration",
+      "pendingAction": "api_docs_review",
+      "requiredAccess": [
+        "Invoice data retrieval",
+        "Payment status updates",
+        "Customer metadata access"
+      ]
+    },
+    "redash": {
+      "status": "active",
+      "webhookConfigured": true,
+      "queryShared": true
+    },
+    "slack": {
+      "status": "pending",
+      "requiredAccess": [
+        "Internal notifications",
+        "Approval workflow messages"
+      ]
+    }
+  },
+
+  "agentConfig": {
+    "schedule": {
+      "frequency": "every_48_hours",
+      "days": ["Monday", "Wednesday", "Friday"],
+      "time": "09:00",
+      "timezone": "Europe/London"
+    },
+    "dataFlow": ["redash", "airtable", "beam_agent", "zendesk"],
+    "analysisLevel": "invoice",
+    "communicationLevel": "customer"
+  },
+
+  "actionItems": {
+    "pending": [
+      {
+        "action": "Review completed deliverables and provide feedback",
+        "owner": "Smartly Team",
+        "dueDate": "TBD",
+        "priority": "high"
+      },
+      {
+        "action": "Identify edge cases for AR Agent",
+        "owner": "Hassaan (pending Smartly feedback)",
+        "dueDate": "TBD",
+        "priority": "medium",
+        "linearTicket": "CLI-4161"
+      },
+      {
+        "action": "Schedule 2h internal deep-dive with team",
+        "owner": "Ross/Bernard",
+        "dueDate": "TBD",
+        "priority": "medium"
+      }
+    ],
+    "completed": [
+      "Zero-token skip-recent-analysis (CLI-4475) - Feb 2",
+      "Invoice-level feedback field (CLI-4478) - Feb 2",
+      "Run AR agent on 20 customers (CLI-4160) - Feb 2",
+      "Share Beam webhook URL with Ross",
+      "Send November overdue CSV file",
+      "Create beam.smartly account",
+      "Configure Zendesk API key with HTTP header auth",
+      "Create Airtable base (1,390 rows)",
+      "Setup per-row task automation",
+      "Configure agent schedule (Mon/Wed/Fri)",
+      "Get security approval for Hassaan Zendesk access",
+      "Zendesk bulk fetch ticket conversations (CLI-4155)",
+      "All 5 GPT Custom Tool prompts",
+      "First successful agent execution (Dec 10)",
+      "Confirm Zendesk plan supports Support Drop Note",
+      "500-invoice batch analysis validated",
+      "Token cost analysis shared with Ross",
+      "AR agent with prompt improvements deployed",
+      "Redash query submission UI built",
+      "NetSuite decision - using Redash approach",
+      "Generate full email drafts (CLI-4266)",
+      "Add near overdue status category (CLI-4265)",
+      "Add proactive reminder action category (CLI-4226)",
+      "Deploy on-demand customer analysis workflow (CLI-4474)",
+      "Create user guide and Loom walkthrough (CLI-4476)",
+      "Set up Airtable access for Smartly team (CLI-4477)",
+      "Forward Sophia Jan 8 feedback to Bernard (CLI-4479)"
+    ]
+  },
+
+  "keyDecisions": [
+    {
+      "decision": "Invoice-level analysis, customer-level communication",
+      "date": "2025-11-26",
+      "rationale": "Prevents data skewing from averaging different invoice amounts"
+    },
+    {
+      "decision": "Use Airtable over Google Sheets",
+      "date": "2025-11-19",
+      "rationale": "Better searchability and per-invoice tracking"
+    },
+    {
+      "decision": "Add Comment on Invoice and Comment on Customer fields",
+      "date": "2025-11-26",
+      "rationale": "Separate granular vs aggregated insights"
+    },
+    {
+      "decision": "Human-in-the-loop for Phase 1",
+      "date": "2025-11-11",
+      "rationale": "Team reviews drafted emails before sending to customers"
+    }
+  ],
+
+  "projectContext": {
+    "businessGoals": [
+      "Automate accounts receivable collections and communication management",
+      "Transform collections from manual, reactive process into self-optimizing, AI-driven workflow",
+      "Reduce manual work for AR/finance team",
+      "Improve collection efficiency and reduce overdue invoices",
+      "Maintain compliance with GDPR, FDCPA, and debt collection regulations"
+    ],
+    "technicalStack": [
+      "Beam AI Platform (Starter Plan)",
+      "Airtable (data store and automation trigger)",
+      "Redash (data extraction from NetSuite)",
+      "Zendesk (communication history and ticket management)",
+      "Slack (internal notifications and approvals)"
+    ],
+    "constraints": [
+      "3-month POC duration",
+      "Human-in-the-loop controls required",
+      "December timeline flexibility due to holidays",
+      "Security approval required for external access"
+    ],
+    "successMetrics": [
+      "Reduced manual collection time for AR team",
+      "Faster payment collection cycles",
+      "Improved customer communication quality",
+      "Accurate invoice/customer insights generation"
+    ]
+  },
+
+  "communicationHistory": {
+    "totalMeetings": 7,
+    "lastMeeting": "2026-01-16",
+    "nextMeeting": "TBD - Awaiting client feedback on POC deliverables"
+  },
+
+  "budget": {
+    "total": "€20,970",
+    "breakdown": {
+      "beamStarterPlan": "€990",
+      "agentDevelopmentServices": "€6,000 per month x 3 months = €18,000",
+      "hourlyRate": "€150/hr",
+      "estimatedHours": "40 hours/month"
+    },
+    "duration": "3 months"
+  },
+
+  "escalationTiers": {
+    "tier1": {
+      "dayRange": "<30 days",
+      "approach": "Gentle reminder",
+      "tone": "Friendly and helpful"
+    },
+    "tier2": {
+      "dayRange": "30-60 days",
+      "approach": "Polite escalation",
+      "tone": "Professional with urgency"
+    },
+    "tier3": {
+      "dayRange": "60-90 days",
+      "approach": "Firm notice",
+      "tone": "Direct and formal"
+    },
+    "tier4": {
+      "dayRange": ">90 days",
+      "approach": "Formal notice",
+      "tone": "Legal implications mentioned"
+    }
+  },
+
+  "team": {
+    "beamAI": [
+      {"name": "Hassaan Ahmed", "role": "Project Lead/Solutions Owner"}
+    ],
+    "smartly": [
+      {"name": "Ross Cremin", "role": "Technical Lead"},
+      {"name": "Zsófia Borbála Szucsné Oláh", "role": "Operations"},
+      {"name": "Oliver Huston", "role": "Stakeholder"},
+      {"name": "Tarun", "role": "Team Member"},
+      {"name": "Lance", "role": "Team Member"}
+    ]
+  }
+}
