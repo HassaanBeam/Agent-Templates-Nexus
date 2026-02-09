@@ -48,6 +48,9 @@ venv.bak/
 Thumbs.db
 desktop.ini
 
+# Claude Code local settings (contains API tokens and personal data)
+.claude/
+
 # MCP Configuration (contains API keys)
 .mcp.local.json
 

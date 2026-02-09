@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Templates Initiative — Strategy Call</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0f1419;
+    --bg-card: #1a2028;
+    --bg-card-alt: #1e2730;
+    --text: #e8ecf1;
+    --text-muted: #8899aa;
+    --text-dim: #5c6b7a;
+    --accent: #00B4D8;
+    --accent-glow: rgba(0, 180, 216, 0.15);
+    --green: #34d399;
+    --green-bg: rgba(52, 211, 153, 0.12);
+    --yellow: #fbbf24;
+    --yellow-bg: rgba(251, 191, 36, 0.12);
+    --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.12);
+    --border: rgba(255, 255, 255, 0.06);
+    --radius: 12px;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Slide Container ── */
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .slide-inner {
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  /* ── Navigation Bar ── */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    background: rgba(15, 20, 25, 0.85);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .nav-bar .brand {
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-bar .counter {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-bar .hint {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── Progress Bar ── */
+  .progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--border);
+    z-index: 100;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #06d6a0);
+    transition: width 0.4s ease;
+  }
+
+  /* ── Typography ── */
+  h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  /* ── Cards & Containers ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .card-sm {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+
+  /* ── Grid Helpers ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; }
+
+  /* ── Big Numbers ── */
+  .big-num {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, var(--accent), #06d6a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .big-num-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* ── Status Badges ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .badge-green  { background: var(--green-bg);  color: var(--green); }
+  .badge-yellow { background: var(--yellow-bg); color: var(--yellow); }
+  .badge-red    { background: var(--red-bg);    color: var(--red); }
+
+  /* ── Status Dots ── */
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .dot-green  { background: var(--green); }
+  .dot-yellow { background: var(--yellow); }
+  .dot-red    { background: var(--red); }
+
+  /* ── Quote Block ── */
+  .quote-block {
+    border-left: 3px solid var(--accent);
+    padding: 16px 24px;
+    margin-top: 24px;
+    background: var(--accent-glow);
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .quote-block .attr {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  /* ── List Items ── */
+  .item-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .item-row:last-child { border-bottom: none; }
+
+  .item-row .status {
+    width: 24px;
+    text-align: center;
+    margin-right: 12px;
+    font-size: 14px;
+  }
+
+  /* ── Timeline ── */
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 20px;
+  }
+
+  .timeline-label {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent);
+    padding-top: 4px;
+    text-align: right;
+  }
+
+  .timeline-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    position: relative;
+  }
+
+  .timeline-content::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 12px;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 3px solid var(--bg);
+  }
+
+  .timeline-content h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .timeline-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── Pipeline Arrow ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pipeline-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .pipeline-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+  }
+
+  /* ── Numbered List ── */
+  .decision-list {
+    counter-reset: dec;
+    list-style: none;
+  }
+
+  .decision-list li {
+    counter-increment: dec;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .decision-list li:last-child { border-bottom: none; }
+
+  .decision-list li::before {
+    content: counter(dec);
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(0, 180, 216, 0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* ── Next Steps ── */
+  .step-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    align-items: baseline;
+  }
+
+  .step-row:last-child { border-bottom: none; }
+
+  .step-date {
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  /* ── Layer Cards ── */
+  .layer-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .layer-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .layer-card.l1::before { background: var(--accent); }
+  .layer-card.l2::before { background: var(--green); }
+  .layer-card.l3::before { background: var(--yellow); }
+
+  .layer-num {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .layer-card.l1 .layer-num { color: var(--accent); }
+  .layer-card.l2 .layer-num { color: var(--green); }
+  .layer-card.l3 .layer-num { color: var(--yellow); }
+
+  .layer-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .layer-card ul {
+    list-style: none;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .layer-card ul li::before {
+    content: '\2022';
+    color: var(--text-dim);
+    margin-right: 8px;
+  }
+
+  /* ── Suite Column ── */
+  .suite-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    height: 100%;
+  }
+
+  .suite-col h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .suite-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+  }
+
+  .suite-item .name {
+    color: var(--text-muted);
+  }
+
+  /* ── Build Summary Stats ── */
+  .build-stat {
+    text-align: center;
+    padding: 24px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .build-stat .num {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .build-stat .desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .slide { padding: 40px; }
+    h1 { font-size: 38px; }
+    h2 { font-size: 30px; }
+    .big-num { font-size: 48px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .slide { padding: 24px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .subtitle { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+<div class="deck" id="deck">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 1 — TITLE
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide active" data-slide="1">
+    <div class="slide-inner" style="text-align:center;">
+      <div class="label" style="margin-bottom:24px;">Beam AI</div>
+      <h1 style="font-size:56px; margin-bottom:8px;">Agent Templates Initiative</h1>
+      <p class="subtitle" style="font-size:26px; margin-bottom:40px;">Templatization Strategy &amp; Roadmap</p>
+      <div style="width:60px; height:3px; background:linear-gradient(90deg, var(--accent), #06d6a0); margin:0 auto 40px; border-radius:2px;"></div>
+      <p style="font-size:16px; color:var(--text-dim);">Templatization Kickoff&ensp;|&ensp;Feb 10, 2026</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 2 — WHERE WE STAND
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="2">
+    <div class="slide-inner">
+      <div class="label">Current State</div>
+      <h2>Where We Stand</h2>
+      <div class="grid-3" style="margin-bottom:40px;">
+        <div class="card" style="text-align:center;">
+          <div class="big-num">49</div>
+          <div class="big-num-label">Customers Documented</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="big-num">37</div>
+          <div class="big-num-label">Agent Templates Done</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="big-num">21</div>
+          <div class="big-num-label">Use Case Categories</div>
+        </div>
+      </div>
+      <p class="subtitle" style="text-align:center; font-size:18px;">Strong foundation. But templates are agents, not products&nbsp;&mdash;&nbsp;<strong style="color:var(--text);">yet.</strong></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 3 — THE GAP
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="3">
+    <div class="slide-inner">
+      <div class="label">Analysis</div>
+      <h2>The Gap</h2>
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card" style="border-top:3px solid var(--red);">
+          <h3 style="color:var(--red); font-size:16px;">What We Have</h3>
+          <ul style="list-style:none; font-size:15px; color:var(--text-muted); line-height:2;">
+            <li style="display:flex; align-items:center;"><span class="dot dot-red"></span>37 individual agent specs</li>
+            <li style="display:flex; align-items:center;"><span class="dot dot-red"></span>Flat list, no hierarchy</li>
+            <li style="display:flex; align-items:center;"><span class="dot dot-red"></span>Feature-focused descriptions</li>
+            <li style="display:flex; align-items:center;"><span class="dot dot-red"></span>No market positioning</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:3px solid var(--green);">
+          <h3 style="color:var(--green); font-size:16px;">What We Need</h3>
+          <ul style="list-style:none; font-size:15px; color:var(--text-muted); line-height:2;">
+            <li style="display:flex; align-items:center;"><span class="dot dot-green"></span>Suite-organized templates</li>
+            <li style="display:flex; align-items:center;"><span class="dot dot-green"></span>Beachhead-framed positioning</li>
+            <li style="display:flex; align-items:center;"><span class="dot dot-green"></span>Customer proof points</li>
+            <li style="display:flex; align-items:center;"><span class="dot dot-green"></span>Interface-connected workflows</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-sm" style="text-align:center; background:var(--accent-glow); border-color:rgba(0,180,216,0.2); margin-top:24px;">
+        <span style="font-size:15px; font-weight:500;">Key question: How do we structure templates under an umbrella, and <strong style="color:var(--accent);">how do we market them?</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 4 — COVERAGE ANALYSIS
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="4">
+    <div class="slide-inner">
+      <div class="label">Coverage</div>
+      <h2>Category Coverage Analysis</h2>
+      <div style="display:grid; grid-template-columns:1fr; gap:20px;">
+        <!-- Fully Covered -->
+        <div class="card" style="border-left:4px solid var(--green);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:16px;"><span class="dot dot-green"></span>Fully Covered</h3>
+            <span class="badge badge-green">10 categories</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.8;">Customer Service &bull; Screening &bull; Accounts Receivable &bull; Email Triage &bull; Order Entry &bull; Quotes &bull; Insurance &bull; KYC &bull; Returns &bull; Property</p>
+        </div>
+        <!-- Partially Covered -->
+        <div class="card" style="border-left:4px solid var(--yellow);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:16px;"><span class="dot dot-yellow"></span>Partially Covered</h3>
+            <span class="badge badge-yellow">5 categories</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.8;">Doc Extraction &bull; Finance Ops &bull; Ticket Classification &bull; Vendor Onboarding &bull; Data Extraction</p>
+        </div>
+        <!-- Gaps -->
+        <div class="card" style="border-left:4px solid var(--red);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:16px;"><span class="dot dot-red"></span>Gaps</h3>
+            <span class="badge badge-red">4 categories</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); line-height:1.8;">Expense Processing &bull; Supplier Communications &bull; Business Process Automation &bull; Custom</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 5 — SUITE ALIGNMENT
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="5">
+    <div class="slide-inner">
+      <div class="label">Suites</div>
+      <h2>Suite Alignment</h2>
+      <div class="grid-3" style="margin-bottom:28px;">
+        <!-- Finance Suite -->
+        <div class="suite-col">
+          <h3 style="color:var(--accent);">Finance Suite</h3>
+          <div class="suite-item"><span class="name">Expense Agent</span><span class="badge badge-red">Gap</span></div>
+          <div class="suite-item"><span class="name">Invoice Agent</span><span class="badge badge-green">Done</span></div>
+          <div class="suite-item"><span class="name">Payment Agent</span><span class="badge badge-yellow">Partial</span></div>
+          <div class="suite-item"><span class="name">Travel Audit</span><span class="badge badge-red">Gap</span></div>
+        </div>
+        <!-- HR Suite -->
+        <div class="suite-col">
+          <h3 style="color:var(--accent);">HR Suite</h3>
+          <div class="suite-item"><span class="name">Screening Agent</span><span class="badge badge-green">Done</span></div>
+          <div class="suite-item"><span class="name">Onboarding Agent</span><span class="badge badge-yellow">Partial</span></div>
+          <div class="suite-item"><span class="name">Lifecycle Agent</span><span class="badge badge-red">Gap</span></div>
+          <div class="suite-item"><span class="name">Offboarding Agent</span><span class="badge badge-red">Gap</span></div>
+        </div>
+        <!-- Support Suite -->
+        <div class="suite-col">
+          <h3 style="color:var(--accent);">Support Suite</h3>
+          <div class="suite-item"><span class="name">Routing Agent</span><span class="badge badge-green">Done</span></div>
+          <div class="suite-item"><span class="name">Triage Agent</span><span class="badge badge-green">Done</span></div>
+          <div class="suite-item"><span class="name">Escalation Agent</span><span class="badge badge-red">Gap</span></div>
+          <div class="suite-item"><span class="name">Knowledge Agent</span><span class="badge badge-red">Gap</span></div>
+        </div>
+      </div>
+      <div class="card-sm" style="text-align:center; background:var(--accent-glow); border-color:rgba(0,180,216,0.2);">
+        <span style="font-size:15px; font-weight:500;"><strong style="color:var(--accent);">6 out of 12</strong> Suite agents need to be built or significantly extended</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 6 — BEACHHEAD OPPORTUNITIES
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="6">
+    <div class="slide-inner">
+      <div class="label">Beachheads</div>
+      <h2>Beachhead Opportunities</h2>
+      <p class="subtitle" style="font-size:16px; margin-bottom:24px; margin-top:-20px;">Identified from customer database &mdash; WHO buys, WHAT volume, WHAT alternative, WHY better</p>
+
+      <div class="grid-2" style="gap:16px;">
+        <!-- Beachhead 1 -->
+        <div class="card-sm" style="border-left:3px solid var(--green);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:14px; margin:0;">CV Screening for Staffing/BPO</h3>
+            <span class="badge badge-green" style="font-size:9px;">4 customers</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">Mid-market staffing firms (50-500 emp) processing 10K+ applications/month. <em>Booth, Favorite Staffing</em></p>
+        </div>
+        <!-- Beachhead 2 -->
+        <div class="card-sm" style="border-left:3px solid var(--green);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:14px; margin:0;">AR Collections for Fintech/SaaS</h3>
+            <span class="badge badge-green" style="font-size:9px;">3 customers</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">B2B companies managing invoices across Stripe/Salesforce who handle manually. <em>BID-Coburg, Betterment, Creditreform</em></p>
+        </div>
+        <!-- Beachhead 3 -->
+        <div class="card-sm" style="border-left:3px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:14px; margin:0;">Email Triage for B2B Inboxes</h3>
+            <span class="badge badge-yellow" style="font-size:9px;">2 customers</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">Companies receiving 5K+ emails/month who sort/route manually. <em>Linde, W&uuml;nsche</em></p>
+        </div>
+        <!-- Beachhead 4 -->
+        <div class="card-sm" style="border-left:3px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:14px; margin:0;">Order Entry for Manufacturers</h3>
+            <span class="badge badge-yellow" style="font-size:9px;">2 customers</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">Industrial manufacturers (500+ emp) receiving email orders for manual ERP entry. <em>Fraisa, Coolback</em></p>
+        </div>
+        <!-- Beachhead 5 -->
+        <div class="card-sm" style="border-left:3px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:14px; margin:0;">Guest Relations for Hospitality</h3>
+            <span class="badge badge-yellow" style="font-size:9px;">1 customer</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">Tech-enabled operators (100+ properties) handling multi-channel guest inquiries. <em>Limehome</em></p>
+        </div>
+        <!-- Beachhead 6 -->
+        <div class="card-sm" style="border-left:3px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:14px; margin:0;">Supplier Doc Extraction</h3>
+            <span class="badge badge-yellow" style="font-size:9px;">1 customer</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">Regulated manufacturing (food, supplements) managing 500+ SKUs with compliance docs. <em>Sunday Natural</em></p>
+        </div>
+        <!-- Beachhead 7 -->
+        <div class="card-sm" style="border-left:3px solid var(--yellow);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:14px; margin:0;">FP&amp;A Consolidation</h3>
+            <span class="badge badge-yellow" style="font-size:9px;">1 customer</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">Multi-BU enterprises managing monthly/quarterly reporting. <em>Americana</em></p>
+        </div>
+        <!-- Beachhead 8 -->
+        <div class="card-sm" style="border-left:3px solid var(--yellow);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:14px; margin:0;">SMS Qualification for Staffing</h3>
+            <span class="badge badge-yellow" style="font-size:9px;">2 customers</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">Regional staffing agencies qualifying candidates via SMS in specific geos. <em>Favorite Staffing, T2</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 7 — PROPOSED PROJECT: 3 LAYERS
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="7">
+    <div class="slide-inner">
+      <div class="label">Proposal</div>
+      <h2>Proposed Project &mdash; 3 Layers</h2>
+      <div class="grid-3">
+        <div class="layer-card l1">
+          <div class="layer-num">Layer 1</div>
+          <h3>Template Library</h3>
+          <ul>
+            <li>Rewrite 37 templates with beachhead framing</li>
+            <li>Build 8 new templates</li>
+            <li>Extend 3 existing templates</li>
+            <li>Organize under Suites</li>
+          </ul>
+        </div>
+        <div class="layer-card l2">
+          <div class="layer-num">Layer 2</div>
+          <h3>Strategy &amp; Positioning</h3>
+          <ul>
+            <li>Umbrella: "We automate outsourced work"</li>
+            <li>Suite packaging</li>
+            <li>Proof points per vertical</li>
+            <li>Segment bundles</li>
+          </ul>
+        </div>
+        <div class="layer-card l3">
+          <div class="layer-num">Layer 3</div>
+          <h3>Interfaces &amp; Demo</h3>
+          <ul>
+            <li>RPO/HR Interface (P1)</li>
+            <li>BPO/Finance Interface (P2)</li>
+            <li>Connected agent templates</li>
+            <li>GTM-ready demos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 8 — 6-WEEK ROADMAP
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="8">
+    <div class="slide-inner">
+      <div class="label">Roadmap</div>
+      <h2>6-Week Execution Plan</h2>
+      <div style="display:grid; gap:16px;">
+        <div class="timeline-row">
+          <div class="timeline-label">Week 1-2</div>
+          <div class="timeline-content">
+            <h4>Priority Beachheads + Template Reframing</h4>
+            <p>Package top beachheads (Screening, AR Collections, Email Triage, Order Entry) + start rewriting all 37 templates with beachhead framing</p>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-label">Week 2-3</div>
+          <div class="timeline-content">
+            <h4>Customer Gaps + Positioning</h4>
+            <p>Expense agent (Porsche), Travel audit, FP&amp;A, Vendor onboarding + suite organization + umbrella messaging</p>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-label">Week 3-4</div>
+          <div class="timeline-content">
+            <h4>Complete Suites</h4>
+            <p>HR: Lifecycle + Offboarding. Support: Escalation + Knowledge. Finance: Payment consolidation + proof points</p>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-label">Week 5-6</div>
+          <div class="timeline-content">
+            <h4>Interfaces</h4>
+            <p>RPO/HR Interface MVP, BPO/Finance Interface MVP, GTM demo readiness</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 9 — INTERFACE STRATEGY
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="9">
+    <div class="slide-inner">
+      <div class="label">Interfaces</div>
+      <h2>Interface Strategy</h2>
+      <div class="grid-2">
+        <!-- RPO/HR -->
+        <div class="card" style="border-top:3px solid var(--accent);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+            <h3 style="margin:0; font-size:18px;">RPO / HR Interface</h3>
+            <span class="badge badge-green">Priority 1</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:20px; flex-wrap:wrap; font-size:13px; color:var(--text-muted);">
+            <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Screening</span>
+            <span style="color:var(--text-dim);">&#8594;</span>
+            <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Sourcing</span>
+            <span style="color:var(--text-dim);">&#8594;</span>
+            <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Scheduling</span>
+            <span style="color:var(--text-dim);">&#8594;</span>
+            <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Onboarding</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:8px;"><strong style="color:var(--text);">Proof:</strong> Booth &amp; Partners, Favorite Staffing</p>
+          <p style="font-size:14px; color:var(--text-muted);"><strong style="color:var(--text);">Rationale:</strong> Serves primary beachhead</p>
+        </div>
+        <!-- BPO/Finance -->
+        <div class="card" style="border-top:3px solid var(--yellow);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+            <h3 style="margin:0; font-size:18px;">BPO / Finance Interface</h3>
+            <span class="badge badge-yellow">Priority 2</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:20px; flex-wrap:wrap; font-size:13px; color:var(--text-muted);">
+            <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Expense</span>
+            <span style="color:var(--text-dim);">&#8594;</span>
+            <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Invoice</span>
+            <span style="color:var(--text-dim);">&#8594;</span>
+            <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Payment</span>
+            <span style="color:var(--text-dim);">&#8594;</span>
+            <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Collections</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:8px;"><strong style="color:var(--text);">Proof:</strong> Porsche, BID-Coburg, Zurich</p>
+          <p style="font-size:14px; color:var(--text-muted);"><strong style="color:var(--text);">Rationale:</strong> Retains high-value customers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 10 — BUILD SUMMARY
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="10">
+    <div class="slide-inner">
+      <div class="label">Scope</div>
+      <h2>Build Summary</h2>
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="build-stat">
+          <div class="num">8</div>
+          <div class="desc">New Templates<br>to Build</div>
+        </div>
+        <div class="build-stat">
+          <div class="num">3</div>
+          <div class="desc">Existing Templates<br>to Extend</div>
+        </div>
+        <div class="build-stat">
+          <div class="num">4</div>
+          <div class="desc">Existing Templates<br>to Repackage</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="build-stat">
+          <div class="num">37</div>
+          <div class="desc">Templates to Rewrite<br>with Beachhead Framing</div>
+        </div>
+        <div class="build-stat">
+          <div class="num">2</div>
+          <div class="desc">Interfaces to Build<br>(MVPs)</div>
+        </div>
+      </div>
+      <div class="card-sm" style="text-align:center; background:var(--accent-glow); border-color:rgba(0,180,216,0.2);">
+        <span style="font-size:16px; font-weight:600;">Total:&ensp;<span style="color:var(--accent);">15</span> template actions&ensp;+&ensp;<span style="color:var(--accent);">37</span> rewrites&ensp;+&ensp;<span style="color:var(--accent);">2</span> interfaces</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 11 — DECISIONS NEEDED
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="11">
+    <div class="slide-inner">
+      <div class="label">Discussion</div>
+      <h2>Decisions Needed</h2>
+      <div class="card">
+        <ol class="decision-list">
+          <li><span><strong>Target audience:</strong> Who are we building demos/templates for? Who is going to use them?</span></li>
+          <li><span><strong>Priority confirmation:</strong> Which beachheads do we tackle first? (8 identified from customer data)</span></li>
+          <li><span><strong>Interface priority:</strong> RPO first then BPO? Or parallel development?</span></li>
+          <li><span><strong>Database restructuring:</strong> How do we restructure the demo agents database to support this initiative?</span></li>
+          <li><span><strong>Collaboration:</strong> Who else? Harris / Ushna for marketing? Saqib for product?</span></li>
+          <li><span><strong>Proof points:</strong> Which customers are referenceable? (Booth, Porsche, BID)</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 12 — NEXT STEPS
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="12">
+    <div class="slide-inner">
+      <div class="label">Next Steps</div>
+      <h2>Path Forward</h2>
+      <div class="card" style="margin-bottom:32px;">
+        <div class="step-row">
+          <span class="step-date">Today</span>
+          <span>Align on scope and priorities</span>
+        </div>
+        <div class="step-row">
+          <span class="step-date">This Week</span>
+          <span>Begin Tier 1 &mdash; Priority beachhead packaging</span>
+        </div>
+        <div class="step-row">
+          <span class="step-date">Feb 18</span>
+          <span>Tier 1 complete, share progress for review</span>
+        </div>
+        <div class="step-row">
+          <span class="step-date">End of Feb</span>
+          <span>Tiers 1-2 complete (Templates + Positioning)</span>
+        </div>
+        <div class="step-row">
+          <span class="step-date">End of March</span>
+          <span>All 3 layers delivered &mdash; full GTM readiness</span>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <p class="subtitle" style="font-size:20px;">"We automate outsourced work."</p>
+        <p style="font-size:14px; color:var(--text-dim); margin-top:12px;">Let's build the system that proves it.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- ── Navigation Bar ── -->
+<div class="nav-bar">
+  <span class="brand">BEAM AI</span>
+  <span class="counter" id="counter">1 / 12</span>
+  <span class="hint">&#8592; &#8594; arrow keys to navigate</span>
+</div>
+
+<script>
+(function () {
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let current = 0;
+
+  function show(index) {
+    if (index < 0 || index >= total) return;
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + total;
+    progress.style.width = ((current + 1) / total * 100) + '%';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      show(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      show(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      show(total - 1);
+    }
+  });
+
+  // Touch / swipe support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', function (e) {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+  document.addEventListener('touchend', function (e) {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      diff < 0 ? show(current + 1) : show(current - 1);
+    }
+  });
+
+  // Click to advance (except on interactive elements)
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.nav-bar') || e.target.closest('a') || e.target.closest('button')) return;
+    const rect = document.body.getBoundingClientRect();
+    if (e.clientX > rect.width / 2) {
+      show(current + 1);
+    } else {
+      show(current - 1);
+    }
+  });
+
+  // Initialize
+  show(0);
+})();
+</script>
+
+</body>
+</html>

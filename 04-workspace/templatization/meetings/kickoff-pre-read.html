@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Templates Initiative — Pre-Read</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0f1419;
+    --bg-surface: #161b22;
+    --bg-card: #1a2028;
+    --bg-card-alt: #1e2730;
+    --text: #e8ecf1;
+    --text-muted: #8899aa;
+    --text-dim: #5c6b7a;
+    --accent: #00B4D8;
+    --accent-glow: rgba(0, 180, 216, 0.12);
+    --green: #34d399;
+    --green-bg: rgba(52, 211, 153, 0.10);
+    --yellow: #fbbf24;
+    --yellow-bg: rgba(251, 191, 36, 0.10);
+    --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.10);
+    --border: rgba(255, 255, 255, 0.06);
+    --border-subtle: rgba(255, 255, 255, 0.04);
+    --radius: 12px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ── Sticky TOC sidebar indicator ── */
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #06d6a0);
+    z-index: 100;
+    transition: width 0.15s ease;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .header .brand {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .header .meta {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .header .meta strong {
+    color: var(--text-muted);
+  }
+
+  /* ── TLDR Box ── */
+  .tldr {
+    background: var(--accent-glow);
+    border: 1px solid rgba(0, 180, 216, 0.2);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .tldr::before {
+    content: 'TL;DR';
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    background: var(--bg);
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+
+  .tldr p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .tldr strong {
+    color: var(--text);
+  }
+
+  /* ── Sections ── */
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  /* ── Stat Cards ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-card .num {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent), #06d6a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+
+  .stat-card .desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-sm {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+
+  /* ── Info List ── */
+  .info-list {
+    list-style: none;
+  }
+
+  .info-list li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .info-list li::before {
+    content: '\2022';
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .info-list li strong {
+    color: var(--text);
+  }
+
+  /* ── Category Tags ── */
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .tag .count {
+    background: var(--accent-glow);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── Comparison Table ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .compare-table th {
+    background: var(--bg-card);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .compare-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .compare-table td:first-child {
+    color: var(--text-dim);
+    width: 40%;
+  }
+
+  .compare-table td:last-child {
+    color: var(--text);
+  }
+
+  .compare-table td:last-child strong {
+    color: var(--accent);
+  }
+
+  /* ── Coverage Rows ── */
+  .coverage-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .coverage-row.green  { background: var(--green-bg); border-left: 3px solid var(--green); }
+  .coverage-row.yellow { background: var(--yellow-bg); border-left: 3px solid var(--yellow); }
+  .coverage-row.red    { background: var(--red-bg); border-left: 3px solid var(--red); }
+
+  .coverage-row .label {
+    font-weight: 700;
+    font-size: 13px;
+    min-width: 140px;
+    flex-shrink: 0;
+  }
+
+  .coverage-row.green .label  { color: var(--green); }
+  .coverage-row.yellow .label { color: var(--yellow); }
+  .coverage-row.red .label    { color: var(--red); }
+
+  .coverage-row .categories {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .coverage-row .badge {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* ── Suite Grid ── */
+  .suite-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .suite-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    border-top: 3px solid var(--accent);
+  }
+
+  .suite-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+  }
+
+  .suite-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .badge-green  { background: var(--green-bg); color: var(--green); }
+  .badge-yellow { background: var(--yellow-bg); color: var(--yellow); }
+  .badge-red    { background: var(--red-bg); color: var(--red); }
+
+  /* ── Layers ── */
+  .layer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .layer {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .layer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .layer.l1::before { background: var(--accent); }
+  .layer.l2::before { background: var(--green); }
+  .layer.l3::before { background: var(--yellow); }
+
+  .layer .layer-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .layer.l1 .layer-label { color: var(--accent); }
+  .layer.l2 .layer-label { color: var(--green); }
+  .layer.l3 .layer-label { color: var(--yellow); }
+
+  .layer h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  .layer ul {
+    list-style: none;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  .layer ul li::before {
+    content: '\2022';
+    color: var(--text-dim);
+    margin-right: 8px;
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    position: relative;
+    padding-left: 24px;
+    margin: 24px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    padding: 0 0 28px 24px;
+  }
+
+  .tl-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -21px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+
+  .tl-item .tl-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .tl-item .tl-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .tl-item .tl-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── Decision List ── */
+  .decision-list {
+    counter-reset: dec;
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .decision-list li {
+    counter-increment: dec;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .decision-list li:last-child {
+    border-bottom: none;
+  }
+
+  .decision-list li::before {
+    content: counter(dec);
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(0, 180, 216, 0.25);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .decision-list li strong {
+    color: var(--text);
+  }
+
+  /* ── Build Summary ── */
+  .build-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .build-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .build-item .build-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .build-total {
+    background: var(--accent-glow);
+    border: 1px solid rgba(0, 180, 216, 0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 12px;
+  }
+
+  .build-total strong {
+    color: var(--accent);
+  }
+
+  /* ── Appendix ── */
+  .appendix {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .appendix h3 {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .appendix ul {
+    list-style: none;
+  }
+
+  .appendix ul li {
+    padding: 4px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .appendix ul li::before {
+    content: '\2022';
+    color: var(--text-dim);
+  }
+
+  .appendix ul li strong {
+    color: var(--text-muted);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding-top: 48px;
+    margin-top: 48px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: #fff; color: #1a1a1a; }
+    .reading-progress { display: none; }
+    .card, .stat-card, .suite-card, .layer, .coverage-row, .build-item, .appendix, .tldr {
+      background: #f8f8f8;
+      border-color: #ddd;
+    }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .page { padding: 24px 16px 60px; }
+    .header h1 { font-size: 28px; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .suite-grid { grid-template-columns: 1fr; }
+    .layer-grid { grid-template-columns: 1fr; }
+    .build-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div class="page">
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div class="brand">Beam AI</div>
+    <h1>Agent Templates Initiative</h1>
+    <p class="meta">Templatization Kickoff&ensp;|&ensp;Feb 10, 2026&ensp;|&ensp;Prepared by <strong>Hassaan Ahmed</strong></p>
+  </div>
+
+  <!-- ── TL;DR ── -->
+  <div class="tldr">
+    <p>
+      We have <strong>37 production-ready agent templates</strong> and <strong>49 documented customer use cases</strong> across <strong>21 use case categories</strong>.
+      The gap analysis shows <strong>10 categories fully covered</strong>, 5 partially covered, and <strong>4 with no template at all</strong>.
+      We've identified <strong>8 beachhead opportunities</strong> from the customer database.
+    </p>
+    <p style="margin-top:12px;">
+      More importantly: templates exist as a flat technical list &mdash; they lack the <strong>beachhead framing, suite organization, and marketing structure</strong> needed.
+      This document proposes a <strong>6-week initiative</strong> to transform our template library into a <strong>structured, market-ready product</strong>.
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SECTION 1 — WHAT WE HAVE TODAY
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="section" id="current-state">
+    <div class="section-label">Current State</div>
+    <h2>What We Have Today</h2>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="num">49</div>
+        <div class="desc">Customers Documented</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">37</div>
+        <div class="desc">Agent Templates Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">21</div>
+        <div class="desc">Use Case Categories</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">8</div>
+        <div class="desc">Beachhead Opportunities</div>
+      </div>
+    </div>
+
+    <!-- Customer Use Cases -->
+    <div class="card">
+      <h3>Customer Use Cases <span style="font-weight:400; font-size:13px; color:var(--text-dim);">(from Notion)</span></h3>
+      <ul class="info-list">
+        <li><strong>49 customers</strong> across <strong>21 use case categories</strong></li>
+        <li>Top categories: Customer Service (8), Candidate Screening (5), Finance Ops (4), AR Collections (3)</li>
+        <li><strong>20 active</strong> customers (Production / Optimization / Live Testing / Signed)</li>
+      </ul>
+    </div>
+
+    <!-- Categories -->
+    <div class="card">
+      <h3>Use Case Categories <span style="font-weight:400; font-size:13px; color:var(--text-dim);">(21 identified)</span></h3>
+      <div class="tag-cloud">
+        <span class="tag">Customer Service <span class="count">8</span></span>
+        <span class="tag">Candidate Screening <span class="count">4</span></span>
+        <span class="tag">Finance Operations <span class="count">4</span></span>
+        <span class="tag">AR Collections <span class="count">3</span></span>
+        <span class="tag">Document Extraction <span class="count">3</span></span>
+        <span class="tag">Email Triage <span class="count">2</span></span>
+        <span class="tag">Order Entry / O2C <span class="count">2</span></span>
+        <span class="tag">Insurance Ops <span class="count">2</span></span>
+        <span class="tag">KYC Verification <span class="count">1</span></span>
+        <span class="tag">Quote Generation <span class="count">1</span></span>
+        <span class="tag">Ticket Classification <span class="count">1</span></span>
+        <span class="tag">Supplier Management <span class="count">1</span></span>
+        <span class="tag">Property Management <span class="count">1</span></span>
+        <span class="tag">Vendor Onboarding <span class="count">1</span></span>
+        <span class="tag">Expense Processing <span class="count">1</span></span>
+        <span class="tag">Returns &amp; Complaints <span class="count">1</span></span>
+        <span class="tag">Business Process Automation <span class="count">1</span></span>
+        <span class="tag">Custom <span class="count">1</span></span>
+      </div>
+    </div>
+
+    <!-- Agent Templates -->
+    <div class="card">
+      <h3>Agent Templates <span style="font-weight:400; font-size:13px; color:var(--text-dim);">(from Notion, status: Done)</span></h3>
+      <ul class="info-list">
+        <li><strong>37 templates</strong> built and production-ready</li>
+        <li>Strong coverage in: finance/order-to-cash, candidate screening, insurance, customer service</li>
+        <li>Weakest areas: HR lifecycle, expense processing, supplier management</li>
+      </ul>
+    </div>
+
+    <!-- Vertical Strategy -->
+    <div class="card">
+      <h3>Vertical Strategy <span style="font-weight:400; font-size:13px; color:var(--text-dim);">(from gtm-core repo)</span></h3>
+      <ul class="info-list">
+        <li><strong>3 Suites</strong> defined: Finance (4 agents), HR (4 agents), Support (4 agents)</li>
+        <li><strong>Outsourcing umbrella</strong>: &ldquo;We automate outsourced work with AI Agents&rdquo;</li>
+        <li><strong>Staffing = primary beachhead</strong> (mid-market staffing agencies, 51-500 employees)</li>
+        <li>Expert-validated by Geoffrey Moore, Aaron Ross, Sequoia frameworks</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SECTION 2 — THE PROBLEM
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="section" id="problem">
+    <div class="section-label">Analysis</div>
+    <h2>The Problem</h2>
+    <p style="font-size:17px; color:var(--text-muted); margin-bottom:24px;">Our templates are good agents. But they're not good <strong style="color:var(--text);">products</strong> yet.</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th>What We Have</th><th>What We Need</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>37 individual agent specs</td><td>Templates packaged as <strong>Suite offerings</strong></td></tr>
+        <tr><td>Feature-focused descriptions</td><td><strong>Beachhead-framed</strong> descriptions (WHO, volume, alternative, why better)</td></tr>
+        <tr><td>Flat list of agents</td><td><strong>Organized under 3 Suites</strong> (Finance, HR, Support)</td></tr>
+        <tr><td>No customer proof points</td><td>Each template <strong>linked to reference customers</strong></td></tr>
+        <tr><td>No interface or demo connection</td><td><strong>High-value templates connected to interfaces</strong> for GTM demos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SECTION 3 — GAP ANALYSIS
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="section" id="gap-analysis">
+    <div class="section-label">Coverage</div>
+    <h2>Gap Analysis Summary</h2>
+
+    <h3>Coverage Matrix</h3>
+    <div style="margin-bottom:28px;">
+      <div class="coverage-row green">
+        <span class="label">Fully Covered</span>
+        <span class="categories">Customer Service &bull; Candidate Screening &bull; AR Collections &bull; Email Triage &bull; Order Entry/O2C &bull; Quote Generation &bull; Insurance Ops &bull; KYC &bull; Returns &bull; Property Mgmt</span>
+        <span class="badge badge-green">10</span>
+      </div>
+      <div class="coverage-row yellow">
+        <span class="label">Partially Covered</span>
+        <span class="categories">Document Extraction &bull; Finance Ops (FP&amp;A) &bull; Ticket Classification &bull; Vendor Onboarding &bull; Data Extraction</span>
+        <span class="badge badge-yellow">5</span>
+      </div>
+      <div class="coverage-row red">
+        <span class="label">Gaps</span>
+        <span class="categories">Expense Processing &bull; Supplier Communication &bull; Business Process Automation &bull; Custom (VW-type)</span>
+        <span class="badge badge-red">4</span>
+      </div>
+    </div>
+
+    <h3>Suite Alignment</h3>
+    <div class="suite-grid">
+      <div class="suite-card">
+        <h4>Finance Suite</h4>
+        <div class="suite-item"><span>Expense Agent</span><span class="badge badge-red">Gap</span></div>
+        <div class="suite-item"><span>Invoice Agent</span><span class="badge badge-green">Covered</span></div>
+        <div class="suite-item"><span>Payment Agent</span><span class="badge badge-yellow">Partial</span></div>
+        <div class="suite-item"><span>Travel Audit</span><span class="badge badge-red">Gap</span></div>
+      </div>
+      <div class="suite-card">
+        <h4>HR Suite</h4>
+        <div class="suite-item"><span>Screening Agent</span><span class="badge badge-green">Covered</span></div>
+        <div class="suite-item"><span>Onboarding Agent</span><span class="badge badge-yellow">Partial</span></div>
+        <div class="suite-item"><span>Lifecycle Agent</span><span class="badge badge-red">Gap</span></div>
+        <div class="suite-item"><span>Offboarding Agent</span><span class="badge badge-red">Gap</span></div>
+      </div>
+      <div class="suite-card">
+        <h4>Support Suite</h4>
+        <div class="suite-item"><span>Routing Agent</span><span class="badge badge-green">Covered</span></div>
+        <div class="suite-item"><span>Triage Agent</span><span class="badge badge-green">Covered</span></div>
+        <div class="suite-item"><span>Escalation Agent</span><span class="badge badge-red">Gap</span></div>
+        <div class="suite-item"><span>Knowledge Agent</span><span class="badge badge-red">Gap</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center; padding:14px; background:var(--accent-glow); border:1px solid rgba(0,180,216,0.2); border-radius:8px; font-size:14px; font-weight:500; color:var(--text-muted);">
+      <strong style="color:var(--accent);">6 out of 12</strong> Suite agents need to be built or significantly extended
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SECTION 4 — PROPOSED PROJECT
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="section" id="proposal">
+    <div class="section-label">Proposal</div>
+    <h2>Proposed Project: 3 Layers, 6 Weeks</h2>
+
+    <div class="layer-grid">
+      <div class="layer l1">
+        <div class="layer-label">Layer 1 &mdash; Weeks 1-4</div>
+        <h3>Template Library</h3>
+        <ul>
+          <li><strong>Rewrite</strong> all 37 templates with beachhead framing</li>
+          <li><strong>Build</strong> 8 missing templates</li>
+          <li><strong>Extend</strong> 3 existing templates</li>
+          <li><strong>Organize</strong> under Finance / HR / Support Suites</li>
+        </ul>
+      </div>
+      <div class="layer l2">
+        <div class="layer-label">Layer 2 &mdash; Weeks 2-4</div>
+        <h3>Strategy &amp; Positioning</h3>
+        <ul>
+          <li>&ldquo;We automate outsourced work&rdquo; umbrella</li>
+          <li>Suite packaging</li>
+          <li>Customer proof points per template</li>
+          <li>Segment-ready bundles</li>
+        </ul>
+      </div>
+      <div class="layer l3">
+        <div class="layer-label">Layer 3 &mdash; Weeks 4-6</div>
+        <h3>Interfaces &amp; Demo</h3>
+        <ul>
+          <li>RPO/HR Interface (P1)</li>
+          <li>BPO/Finance Interface (P2)</li>
+          <li>Connected agent templates</li>
+          <li>GTM-ready demos</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px;">Timeline</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Week 1-2 (Feb 10-21)</div>
+        <div class="tl-title">Priority Beachheads + Template Reframing</div>
+        <div class="tl-desc">Package top beachheads (Screening, AR Collections, Email Triage, Order Entry). Build missing agents for priority beachheads. Start beachhead framing for all 37 templates.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Week 2-3 (Feb 17-28)</div>
+        <div class="tl-title">Active Customer Gaps + Positioning</div>
+        <div class="tl-desc">Build Expense Processing Agent (Porsche), Travel Audit Agent. Extend FP&amp;A workflow (Americana), Vendor Onboarding (ACT). Suite organization and umbrella positioning.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Week 3-4 (Feb 24 - Mar 7)</div>
+        <div class="tl-title">Complete Suite Definitions</div>
+        <div class="tl-desc">Build Lifecycle + Offboarding Agents (HR Suite). Build Escalation + Knowledge Agents (Support Suite). Consolidate Payment Agent (Finance Suite). Map customer proof points.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Week 5-6 (Mar 7-21)</div>
+        <div class="tl-title">Interfaces</div>
+        <div class="tl-desc">RPO/HR Interface MVP (screening flow). BPO/Finance Interface MVP (expense/invoice flow). GTM demo readiness.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SECTION 5 — DECISIONS NEEDED
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="section" id="decisions">
+    <div class="section-label">Discussion</div>
+    <h2>Decisions Needed</h2>
+
+    <ol class="decision-list">
+      <li><span><strong>Target audience:</strong> Who are we building demos/templates for? Who is going to use them? (Self-serve signups, partners, internal demos?)</span></li>
+      <li><span><strong>Priority confirmation:</strong> Which beachheads do we tackle first? (8 identified from customer data)</span></li>
+      <li><span><strong>Interface priority:</strong> RPO first, then BPO? Or parallel?</span></li>
+      <li><span><strong>Database restructuring:</strong> How do we restructure the demo agents database to support this initiative?</span></li>
+      <li><span><strong>Collaboration:</strong> Who else should be involved? Harris/Ushna for marketing layer, Saqib for product?</span></li>
+      <li><span><strong>Proof point access:</strong> Which customers are referenceable? (Booth, Porsche, BID specifically)</span></li>
+    </ol>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SECTION 6 — BUILD SUMMARY
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="section" id="build-summary">
+    <div class="section-label">Scope</div>
+    <h2>Build Count Summary</h2>
+
+    <div class="build-grid">
+      <div class="build-item"><span>New templates to build</span><span class="build-num">8</span></div>
+      <div class="build-item"><span>Existing templates to extend</span><span class="build-num">3</span></div>
+      <div class="build-item"><span>Existing templates to repackage</span><span class="build-num">4</span></div>
+      <div class="build-item"><span>Templates to rewrite (beachhead framing)</span><span class="build-num">37</span></div>
+    </div>
+
+    <div class="build-total">
+      Total: <strong>15</strong> new/modified templates &ensp;+&ensp; <strong>37</strong> rewrites &ensp;+&ensp; <strong>2</strong> interfaces
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── Appendix ── -->
+  <div class="appendix">
+    <h3>Appendix: Key Data Sources</h3>
+    <ul>
+      <li><strong>Notion Customers DB</strong> &mdash; 49 records (cfe0d0af&hellip;)</li>
+      <li><strong>Notion Agent Templates DB</strong> &mdash; 37 &ldquo;Done&rdquo; templates (fa324b0c&hellip;)</li>
+      <li><strong>GitHub Vertical Strategy</strong> &mdash; Beam-GTM/gtm-core/02-projects/07-beam-vertical-strategy (19 files)</li>
+      <li><strong>Local</strong> &mdash; customer-usecases.md (beachhead definitions), linear-clients-projects.md</li>
+    </ul>
+    <p style="margin-top:12px; font-style:italic;">Full gap analysis available in the project repo.</p>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <p>Beam AI &ensp;&bull;&ensp; Agent Templates Initiative &ensp;&bull;&ensp; Pre-Read Document</p>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+(function () {
+  const bar = document.getElementById('readingProgress');
+  window.addEventListener('scroll', function () {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    bar.style.width = pct + '%';
+  });
+})();
+</script>
+
+</body>
+</html>
