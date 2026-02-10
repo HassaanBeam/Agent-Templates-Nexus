@@ -639,15 +639,15 @@
         <!-- Finance Suite -->
         <div class="suite-col">
           <h3 style="color:var(--accent);">Finance Suite</h3>
-          <div class="suite-item"><span class="name">Expense Agent</span><span class="badge badge-red">Gap</span></div>
-          <div class="suite-item"><span class="name">Invoice Agent</span><span class="badge badge-green">Done</span></div>
+          <div class="suite-item"><span class="name">Expense Agent <span style="font-size:11px;color:var(--text-dim);">(Porsche)</span></span><span class="badge badge-red">Gap</span></div>
+          <div class="suite-item"><span class="name">Invoice Agent <span style="font-size:11px;color:var(--text-dim);">(BID &euro;1.5M)</span></span><span class="badge badge-green">Done</span></div>
           <div class="suite-item"><span class="name">Payment Agent</span><span class="badge badge-yellow">Partial</span></div>
-          <div class="suite-item"><span class="name">Travel Audit</span><span class="badge badge-red">Gap</span></div>
+          <div class="suite-item"><span class="name">Travel Audit <span style="font-size:11px;color:var(--text-dim);">(Porsche)</span></span><span class="badge badge-red">Gap</span></div>
         </div>
         <!-- HR Suite -->
         <div class="suite-col">
           <h3 style="color:var(--accent);">HR Suite</h3>
-          <div class="suite-item"><span class="name">Screening Agent</span><span class="badge badge-green">Done</span></div>
+          <div class="suite-item"><span class="name">Screening Agent <span style="font-size:11px;color:var(--text-dim);">(Booth)</span></span><span class="badge badge-green">Done</span></div>
           <div class="suite-item"><span class="name">Onboarding Agent</span><span class="badge badge-yellow">Partial</span></div>
           <div class="suite-item"><span class="name">Lifecycle Agent</span><span class="badge badge-red">Gap</span></div>
           <div class="suite-item"><span class="name">Offboarding Agent</span><span class="badge badge-red">Gap</span></div>
@@ -655,10 +655,10 @@
         <!-- Support Suite -->
         <div class="suite-col">
           <h3 style="color:var(--accent);">Support Suite</h3>
-          <div class="suite-item"><span class="name">Routing Agent</span><span class="badge badge-green">Done</span></div>
-          <div class="suite-item"><span class="name">Triage Agent</span><span class="badge badge-green">Done</span></div>
+          <div class="suite-item"><span class="name">Routing Agent <span style="font-size:11px;color:var(--text-dim);">(1nce)</span></span><span class="badge badge-green">Done</span></div>
+          <div class="suite-item"><span class="name">Triage Agent <span style="font-size:11px;color:var(--text-dim);">(Limehome)</span></span><span class="badge badge-green">Done</span></div>
           <div class="suite-item"><span class="name">Escalation Agent</span><span class="badge badge-red">Gap</span></div>
-          <div class="suite-item"><span class="name">Knowledge Agent</span><span class="badge badge-red">Gap</span></div>
+          <div class="suite-item"><span class="name">Knowledge Agent <span style="font-size:11px;color:var(--text-dim);">(VW)</span></span><span class="badge badge-red">Gap</span></div>
         </div>
       </div>
       <div class="card-sm" style="text-align:center; background:var(--accent-glow); border-color:rgba(0,180,216,0.2);">
@@ -746,7 +746,58 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════
-       SLIDE 7 — PROPOSED PROJECT: 3 LAYERS
+       SLIDE 7 — SUB-SEGMENTS & FUNNEL PRIORITY (Jonas review)
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="slide" data-slide="7">
+    <div class="slide-inner">
+      <div class="label">Alignment</div>
+      <h2>Sub-Segments &amp; Funnel Priority</h2>
+      <p class="subtitle" style="font-size:15px; margin-bottom:20px; margin-top:-20px;">Templates mapped to sub-segments &mdash; priority follows the funnel test sequence, not just customer volume</p>
+
+      <div style="display:grid; grid-template-columns:1fr; gap:12px; margin-bottom:24px;">
+        <!-- P0 -->
+        <div class="card-sm" style="border-left:3px solid var(--green); display:grid; grid-template-columns:60px 160px 1fr 140px; align-items:center; gap:16px;">
+          <span class="badge badge-green" style="text-align:center;">P0</span>
+          <span style="font-size:14px; font-weight:600;">Staffing</span>
+          <span style="font-size:13px; color:var(--text-muted);">Screening Agent &mdash; Booth proof, demo asset for live sub-funnel</span>
+          <span style="font-size:12px; color:var(--text-dim); text-align:right;">HR Suite</span>
+        </div>
+        <!-- P1 -->
+        <div class="card-sm" style="border-left:3px solid var(--accent); display:grid; grid-template-columns:60px 160px 1fr 140px; align-items:center; gap:16px;">
+          <span class="badge" style="background:var(--accent-glow); color:var(--accent); text-align:center;">P1</span>
+          <span style="font-size:14px; font-weight:600;">BPO Customer Svc</span>
+          <span style="font-size:13px; color:var(--text-muted);">Routing + Triage &mdash; 1nce, Limehome proof</span>
+          <span style="font-size:12px; color:var(--text-dim); text-align:right;">Support Suite</span>
+        </div>
+        <div class="card-sm" style="border-left:3px solid var(--accent); display:grid; grid-template-columns:60px 160px 1fr 140px; align-items:center; gap:16px;">
+          <span class="badge" style="background:var(--accent-glow); color:var(--accent); text-align:center;">P1b</span>
+          <span style="font-size:14px; font-weight:600;">BPO Finance</span>
+          <span style="font-size:13px; color:var(--text-muted);">Expense + Invoice &mdash; Porsche, BID proof</span>
+          <span style="font-size:12px; color:var(--text-dim); text-align:right;">Finance Suite</span>
+        </div>
+        <!-- P2 -->
+        <div class="card-sm" style="border-left:3px solid var(--yellow); display:grid; grid-template-columns:60px 160px 1fr 140px; align-items:center; gap:16px;">
+          <span class="badge badge-yellow" style="text-align:center;">P2</span>
+          <span style="font-size:14px; font-weight:600;">RPO</span>
+          <span style="font-size:13px; color:var(--text-muted);">Screening + Onboarding &mdash; Hudson, Michael Page</span>
+          <span style="font-size:12px; color:var(--text-dim); text-align:right;">HR Suite</span>
+        </div>
+        <div class="card-sm" style="border-left:3px solid var(--yellow); display:grid; grid-template-columns:60px 160px 1fr 140px; align-items:center; gap:16px;">
+          <span class="badge badge-yellow" style="text-align:center;">P2b</span>
+          <span style="font-size:14px; font-weight:600;">SSC / Shared Services</span>
+          <span style="font-size:13px; color:var(--text-muted);">All Suites &mdash; Porsche, VW, BID, Z&uuml;rich proof</span>
+          <span style="font-size:12px; color:var(--text-dim); text-align:right;">All Suites</span>
+        </div>
+      </div>
+
+      <div class="card-sm" style="text-align:center; background:var(--accent-glow); border-color:rgba(0,180,216,0.2);">
+        <span style="font-size:14px; font-weight:500;">Template priority follows the <strong style="color:var(--accent);">funnel test sequence</strong> &mdash; first template packaged = the one Sara &amp; Vivien use to book calls <em>now</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SLIDE 8 — PROPOSED PROJECT: 3 LAYERS
        ═══════════════════════════════════════════════════════════════ -->
   <div class="slide" data-slide="7">
     <div class="slide-inner">
@@ -777,7 +828,7 @@
           <div class="layer-num">Layer 3</div>
           <h3>Interfaces &amp; Demo</h3>
           <ul>
-            <li>RPO/HR Interface (P1)</li>
+            <li>Staffing/HR Interface (P1)</li>
             <li>BPO/Finance Interface (P2)</li>
             <li>Connected agent templates</li>
             <li>GTM-ready demos</li>
@@ -796,31 +847,38 @@
       <h2>6-Week Execution Plan</h2>
       <div style="display:grid; gap:16px;">
         <div class="timeline-row">
+          <div class="timeline-label">Week 1</div>
+          <div class="timeline-content">
+            <h4>P0: Screening Agent &mdash; Staffing Sub-Funnel</h4>
+            <p>Staffing-framed Screening Agent with Booth proof + demo asset for live sub-funnel. First template = first funnel deliverable.</p>
+          </div>
+        </div>
+        <div class="timeline-row">
           <div class="timeline-label">Week 1-2</div>
           <div class="timeline-content">
-            <h4>Priority Beachheads + Template Reframing</h4>
-            <p>Package top beachheads (Screening, AR Collections, Email Triage, Order Entry) + start rewriting all 37 templates with beachhead framing</p>
+            <h4>P1: Routing + Triage + Expense + Invoice</h4>
+            <p>Routing &amp; Triage (1nce/Limehome proof, BPO CS funnel) + Expense &amp; Invoice agents (Porsche/BID proof, Finance funnel). Proof points mapped to each.</p>
           </div>
         </div>
         <div class="timeline-row">
           <div class="timeline-label">Week 2-3</div>
           <div class="timeline-content">
-            <h4>Customer Gaps + Positioning</h4>
-            <p>Expense agent (Porsche), Travel audit, FP&amp;A, Vendor onboarding + suite organization + umbrella messaging</p>
+            <h4>P2: Remaining Beachheads + Positioning</h4>
+            <p>AR Collections, Email Triage, Order Entry (high volume, no live funnel yet). Umbrella positioning + sub-segment tagging across all templates.</p>
           </div>
         </div>
         <div class="timeline-row">
           <div class="timeline-label">Week 3-4</div>
           <div class="timeline-content">
-            <h4>Complete Suites</h4>
-            <p>HR: Lifecycle + Offboarding. Support: Escalation + Knowledge. Finance: Payment consolidation + proof points</p>
+            <h4>Complete Suites + Proof Points</h4>
+            <p>HR: Lifecycle + Offboarding. Support: Escalation + Knowledge. Finance: Payment consolidation. All templates tagged with sub-segment + proof point.</p>
           </div>
         </div>
         <div class="timeline-row">
           <div class="timeline-label">Week 5-6</div>
           <div class="timeline-content">
-            <h4>Interfaces</h4>
-            <p>RPO/HR Interface MVP, BPO/Finance Interface MVP, GTM demo readiness</p>
+            <h4>Staffing / HR Interface + BPO / Finance Interface</h4>
+            <p>Staffing/HR Interface MVP (screening demo for sub-funnel) + BPO/Finance Interface MVP. Demo clips for sub-funnel &amp; ads.</p>
           </div>
         </div>
       </div>
@@ -838,7 +896,7 @@
         <!-- RPO/HR -->
         <div class="card" style="border-top:3px solid var(--accent);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
-            <h3 style="margin:0; font-size:18px;">RPO / HR Interface</h3>
+            <h3 style="margin:0; font-size:18px;">Staffing / HR Interface</h3>
             <span class="badge badge-green">Priority 1</span>
           </div>
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:20px; flex-wrap:wrap; font-size:13px; color:var(--text-muted);">
@@ -851,7 +909,7 @@
             <span style="background:var(--bg-card-alt); padding:4px 10px; border-radius:6px;">Onboarding</span>
           </div>
           <p style="font-size:14px; color:var(--text-muted); margin-bottom:8px;"><strong style="color:var(--text);">Proof:</strong> Booth &amp; Partners, Favorite Staffing</p>
-          <p style="font-size:14px; color:var(--text-muted);"><strong style="color:var(--text);">Rationale:</strong> Serves primary beachhead</p>
+          <p style="font-size:14px; color:var(--text-muted);"><strong style="color:var(--text);">Rationale:</strong> Serves staffing sub-funnel first, RPO as natural extension</p>
         </div>
         <!-- BPO/Finance -->
         <div class="card" style="border-top:3px solid var(--yellow);">
@@ -921,12 +979,13 @@
       <h2>Decisions Needed</h2>
       <div class="card">
         <ol class="decision-list">
-          <li><span><strong>Target audience:</strong> Who are we building demos/templates for? Who is going to use them?</span></li>
-          <li><span><strong>Priority confirmation:</strong> Which beachheads do we tackle first? (8 identified from customer data)</span></li>
-          <li><span><strong>Interface priority:</strong> RPO first then BPO? Or parallel development?</span></li>
-          <li><span><strong>Database restructuring:</strong> How do we restructure the demo agents database to support this initiative?</span></li>
-          <li><span><strong>Collaboration:</strong> Who else? Harris / Ushna for marketing? Saqib for product?</span></li>
-          <li><span><strong>Proof points:</strong> Which customers are referenceable? (Booth, Porsche, BID)</span></li>
+          <li><span><strong>Target audience:</strong> Proposed: <strong style="color:var(--accent);">prospects via staffing sub-funnel first</strong> (P0), then sales demos (P1), then self-serve (P2), then partners (P3). Confirm?</span></li>
+          <li><span><strong>Priority order:</strong> Align to funnel test sequence? Staffing &rarr; BPO CS &rarr; BPO Finance &rarr; RPO &rarr; SSC (not just customer volume)</span></li>
+          <li><span><strong>Interface naming:</strong> &ldquo;Staffing / HR Interface&rdquo; (serves beachhead first, RPO extends) &mdash; confirm label</span></li>
+          <li><span><strong>Sub-segment wiring:</strong> Add sub-segment + proof point fields to every template &mdash; needed for funnel targeting</span></li>
+          <li><span><strong>Database restructuring:</strong> How do we restructure the demo agents database to support sub-segment tagging?</span></li>
+          <li><span><strong>Demo assets:</strong> Produce GTM demo assets (screen recordings, visuals) for P0/P1 templates &mdash; for sub-funnel &amp; ads</span></li>
+          <li><span><strong>Collaboration:</strong> Harris/Ushna for marketing layer + demo assets. Saqib for product. Sara/Vivien for funnel feedback.</span></li>
         </ol>
       </div>
     </div>
@@ -942,15 +1001,15 @@
       <div class="card" style="margin-bottom:32px;">
         <div class="step-row">
           <span class="step-date">Today</span>
-          <span>Align on scope and priorities</span>
+          <span>Align on funnel-first priority + sub-segment wiring</span>
         </div>
         <div class="step-row">
           <span class="step-date">This Week</span>
-          <span>Begin Tier 1 &mdash; Priority beachhead packaging</span>
+          <span>P0: Screening Agent &mdash; staffing-framed, Booth proof, demo asset for live sub-funnel</span>
         </div>
         <div class="step-row">
           <span class="step-date">Feb 18</span>
-          <span>Tier 1 complete, share progress for review</span>
+          <span>P0 + P1 templates done (Screening, Routing, Triage, Expense, Invoice)</span>
         </div>
         <div class="step-row">
           <span class="step-date">End of Feb</span>

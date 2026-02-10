@@ -833,29 +833,76 @@
     <div class="suite-grid">
       <div class="suite-card">
         <h4>Finance Suite</h4>
-        <div class="suite-item"><span>Expense Agent</span><span class="badge badge-red">Gap</span></div>
-        <div class="suite-item"><span>Invoice Agent</span><span class="badge badge-green">Covered</span></div>
+        <div class="suite-item"><span>Expense Agent <span style="font-size:11px;color:var(--text-dim);">(Porsche)</span></span><span class="badge badge-red">Gap</span></div>
+        <div class="suite-item"><span>Invoice Agent <span style="font-size:11px;color:var(--text-dim);">(BID &euro;1.5M)</span></span><span class="badge badge-green">Covered</span></div>
         <div class="suite-item"><span>Payment Agent</span><span class="badge badge-yellow">Partial</span></div>
-        <div class="suite-item"><span>Travel Audit</span><span class="badge badge-red">Gap</span></div>
+        <div class="suite-item"><span>Travel Audit <span style="font-size:11px;color:var(--text-dim);">(Porsche)</span></span><span class="badge badge-red">Gap</span></div>
       </div>
       <div class="suite-card">
         <h4>HR Suite</h4>
-        <div class="suite-item"><span>Screening Agent</span><span class="badge badge-green">Covered</span></div>
+        <div class="suite-item"><span>Screening Agent <span style="font-size:11px;color:var(--text-dim);">(Booth)</span></span><span class="badge badge-green">Covered</span></div>
         <div class="suite-item"><span>Onboarding Agent</span><span class="badge badge-yellow">Partial</span></div>
         <div class="suite-item"><span>Lifecycle Agent</span><span class="badge badge-red">Gap</span></div>
         <div class="suite-item"><span>Offboarding Agent</span><span class="badge badge-red">Gap</span></div>
       </div>
       <div class="suite-card">
         <h4>Support Suite</h4>
-        <div class="suite-item"><span>Routing Agent</span><span class="badge badge-green">Covered</span></div>
-        <div class="suite-item"><span>Triage Agent</span><span class="badge badge-green">Covered</span></div>
+        <div class="suite-item"><span>Routing Agent <span style="font-size:11px;color:var(--text-dim);">(1nce)</span></span><span class="badge badge-green">Covered</span></div>
+        <div class="suite-item"><span>Triage Agent <span style="font-size:11px;color:var(--text-dim);">(Limehome)</span></span><span class="badge badge-green">Covered</span></div>
         <div class="suite-item"><span>Escalation Agent</span><span class="badge badge-red">Gap</span></div>
-        <div class="suite-item"><span>Knowledge Agent</span><span class="badge badge-red">Gap</span></div>
+        <div class="suite-item"><span>Knowledge Agent <span style="font-size:11px;color:var(--text-dim);">(VW)</span></span><span class="badge badge-red">Gap</span></div>
       </div>
     </div>
 
     <div style="text-align:center; padding:14px; background:var(--accent-glow); border:1px solid rgba(0,180,216,0.2); border-radius:8px; font-size:14px; font-weight:500; color:var(--text-muted);">
       <strong style="color:var(--accent);">6 out of 12</strong> Suite agents need to be built or significantly extended
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SECTION 3b — SUB-SEGMENTS & FUNNEL PRIORITY (Jonas review)
+       ══════════════════════════════════════════════════════════════════ -->
+  <div class="section" id="sub-segments">
+    <div class="section-label">Alignment</div>
+    <h2>Sub-Segments &amp; Funnel Priority</h2>
+    <p style="color:var(--text-muted); margin-bottom:20px;">Templates need a <strong style="color:var(--text);">sub-segment layer</strong> &mdash; not just Suite mapping. Our sub-segments (from vertical strategy) determine <em>what we build first</em> based on the funnel test sequence.</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th>Sub-Segment</th><th>Suite</th><th>Proof Points</th><th>Test Order</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Staffing</td><td>HR (Screening)</td><td><strong>Booth, Favourite Staffing</strong></td><td><strong>Phase 1 &mdash; live now</strong></td></tr>
+        <tr><td>RPO</td><td>HR (Screening, Onboarding)</td><td><strong>Hudson, Michael Page, Booth</strong></td><td>Phase 2</td></tr>
+        <tr><td>BPO Finance</td><td>Finance</td><td><strong>Porsche, BID, Z&uuml;rich</strong></td><td>Phase 2b</td></tr>
+        <tr><td>BPO Customer Service</td><td>Support</td><td><strong>1nce, Limehome</strong></td><td>Phase 3</td></tr>
+        <tr><td>Shared Service Centers</td><td>All Suites</td><td><strong>Porsche, VW, BID, Z&uuml;rich</strong></td><td>Phase 3b</td></tr>
+        <tr><td>BPO Insurance</td><td>Finance + Claims</td><td>&mdash;</td><td>Phase 4</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:28px;">Funnel-Aligned Template Priority</h3>
+    <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">Priority follows the <strong style="color:var(--text);">funnel test sequence</strong>, not just customer volume. The first template packaged should be the one the live sub-funnel needs <em>now</em>.</p>
+
+    <div style="margin-bottom:12px;">
+      <div class="coverage-row green">
+        <span class="label" style="min-width:60px;">P0</span>
+        <span class="categories"><strong style="color:var(--text);">Screening Agent</strong> (staffing-framed, Booth proof, demo asset) &mdash; live staffing sub-funnel needs this <em>now</em></span>
+      </div>
+      <div class="coverage-row" style="background:var(--accent-glow); border-left:3px solid var(--accent);">
+        <span class="label" style="min-width:60px; color:var(--accent);">P1</span>
+        <span class="categories"><strong style="color:var(--text);">Routing + Triage</strong> (1nce/Limehome proof, BPO CS funnel) + <strong style="color:var(--text);">Expense + Invoice</strong> (Porsche/BID proof, Finance funnel)</span>
+      </div>
+      <div class="coverage-row yellow">
+        <span class="label" style="min-width:60px;">P2</span>
+        <span class="categories">AR Collections, Email Triage, Order Entry &mdash; high customer volume but no live funnel yet</span>
+      </div>
+      <div class="coverage-row" style="background:var(--bg-card); border-left:3px solid var(--text-dim);">
+        <span class="label" style="min-width:60px; color:var(--text-dim);">P3</span>
+        <span class="categories" style="color:var(--text-dim);">Lifecycle, Offboarding, Escalation, Knowledge &mdash; complete Suites for RPO / Support expansion</span>
+      </div>
     </div>
   </div>
 
@@ -893,7 +940,7 @@
         <div class="layer-label">Layer 3 &mdash; Weeks 4-6</div>
         <h3>Interfaces &amp; Demo</h3>
         <ul>
-          <li>RPO/HR Interface (P1)</li>
+          <li>Staffing/HR Interface (P1)</li>
           <li>BPO/Finance Interface (P2)</li>
           <li>Connected agent templates</li>
           <li>GTM-ready demos</li>
@@ -904,24 +951,29 @@
     <h3 style="margin-top:32px;">Timeline</h3>
     <div class="timeline">
       <div class="tl-item">
+        <div class="tl-date">Week 1 (Feb 10-14)</div>
+        <div class="tl-title">P0: Screening Agent &mdash; Staffing Sub-Funnel</div>
+        <div class="tl-desc">Staffing-framed Screening Agent with Booth proof + demo asset (screen recording or visual) for the live sub-funnel. First template packaged = first funnel deliverable.</div>
+      </div>
+      <div class="tl-item">
         <div class="tl-date">Week 1-2 (Feb 10-21)</div>
-        <div class="tl-title">Priority Beachheads + Template Reframing</div>
-        <div class="tl-desc">Package top beachheads (Screening, AR Collections, Email Triage, Order Entry). Build missing agents for priority beachheads. Start beachhead framing for all 37 templates.</div>
+        <div class="tl-title">P1: Routing + Triage + Expense + Invoice</div>
+        <div class="tl-desc">Routing &amp; Triage Agents (1nce/Limehome proof, BPO CS funnel) + Expense &amp; Invoice Agents (Porsche/BID proof, Finance funnel). Each with sub-segment tag + proof point.</div>
       </div>
       <div class="tl-item">
         <div class="tl-date">Week 2-3 (Feb 17-28)</div>
-        <div class="tl-title">Active Customer Gaps + Positioning</div>
-        <div class="tl-desc">Build Expense Processing Agent (Porsche), Travel Audit Agent. Extend FP&amp;A workflow (Americana), Vendor Onboarding (ACT). Suite organization and umbrella positioning.</div>
+        <div class="tl-title">P2: Remaining Beachheads + Positioning</div>
+        <div class="tl-desc">AR Collections, Email Triage, Order Entry (high volume, no live funnel yet). Umbrella positioning + sub-segment tagging across all 37 templates.</div>
       </div>
       <div class="tl-item">
         <div class="tl-date">Week 3-4 (Feb 24 - Mar 7)</div>
-        <div class="tl-title">Complete Suite Definitions</div>
-        <div class="tl-desc">Build Lifecycle + Offboarding Agents (HR Suite). Build Escalation + Knowledge Agents (Support Suite). Consolidate Payment Agent (Finance Suite). Map customer proof points.</div>
+        <div class="tl-title">Complete Suites + Proof Points</div>
+        <div class="tl-desc">Build Lifecycle + Offboarding (HR). Escalation + Knowledge (Support). Payment consolidation (Finance). Every template tagged with sub-segment + proof point.</div>
       </div>
       <div class="tl-item">
         <div class="tl-date">Week 5-6 (Mar 7-21)</div>
-        <div class="tl-title">Interfaces</div>
-        <div class="tl-desc">RPO/HR Interface MVP (screening flow). BPO/Finance Interface MVP (expense/invoice flow). GTM demo readiness.</div>
+        <div class="tl-title">Staffing / HR Interface + BPO / Finance Interface</div>
+        <div class="tl-desc">Staffing/HR Interface MVP (screening demo for sub-funnel, RPO extension). BPO/Finance Interface MVP (expense/invoice flow). Demo clips for sub-funnel &amp; ads.</div>
       </div>
     </div>
   </div>
@@ -936,12 +988,13 @@
     <h2>Decisions Needed</h2>
 
     <ol class="decision-list">
-      <li><span><strong>Target audience:</strong> Who are we building demos/templates for? Who is going to use them? (Self-serve signups, partners, internal demos?)</span></li>
-      <li><span><strong>Priority confirmation:</strong> Which beachheads do we tackle first? (8 identified from customer data)</span></li>
-      <li><span><strong>Interface priority:</strong> RPO first, then BPO? Or parallel?</span></li>
-      <li><span><strong>Database restructuring:</strong> How do we restructure the demo agents database to support this initiative?</span></li>
-      <li><span><strong>Collaboration:</strong> Who else should be involved? Harris/Ushna for marketing layer, Saqib for product?</span></li>
-      <li><span><strong>Proof point access:</strong> Which customers are referenceable? (Booth, Porsche, BID specifically)</span></li>
+      <li><span><strong>Target audience:</strong> Proposed: <strong style="color:var(--accent);">prospects via staffing sub-funnel first</strong> (P0), then sales demos (P1), then self-serve (P2), then partners (P3). Confirm?</span></li>
+      <li><span><strong>Priority order:</strong> Align to funnel test sequence? Staffing &rarr; BPO CS &rarr; BPO Finance &rarr; RPO &rarr; SSC (not just customer volume)</span></li>
+      <li><span><strong>Interface naming:</strong> &ldquo;Staffing / HR Interface&rdquo; (serves beachhead first, RPO extends) &mdash; confirm label</span></li>
+      <li><span><strong>Sub-segment wiring:</strong> Add sub-segment + proof point fields to every template &mdash; needed for funnel targeting</span></li>
+      <li><span><strong>Database restructuring:</strong> How do we restructure the demo agents database to support sub-segment tagging?</span></li>
+      <li><span><strong>Demo assets:</strong> Produce GTM demo assets (screen recordings, visuals) for P0/P1 templates &mdash; for sub-funnel &amp; ads</span></li>
+      <li><span><strong>Collaboration:</strong> Harris/Ushna for marketing layer + demo assets. Saqib for product. Sara/Vivien for funnel feedback.</span></li>
     </ol>
   </div>
 
@@ -974,7 +1027,7 @@
     <ul>
       <li><strong>Notion Customers DB</strong> &mdash; 49 records (cfe0d0af&hellip;)</li>
       <li><strong>Notion Agent Templates DB</strong> &mdash; 37 &ldquo;Done&rdquo; templates (fa324b0c&hellip;)</li>
-      <li><strong>GitHub Vertical Strategy</strong> &mdash; Beam-GTM/gtm-core/02-projects/07-beam-vertical-strategy (19 files)</li>
+      <li><strong>GitHub Vertical Strategy</strong> &mdash; Beam-GTM/gtm-core/02-projects/07-automate-outsourced-work</li>
       <li><strong>Local</strong> &mdash; customer-usecases.md (beachhead definitions), linear-clients-projects.md</li>
     </ul>
     <p style="margin-top:12px; font-style:italic;">Full gap analysis available in the project repo.</p>
